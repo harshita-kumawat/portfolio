@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Harshita Kumawat — Analyst & Strategist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c10;
+    --bg2: #0d1117;
+    --bg3: #111820;
+    --teal: #00e5c3;
+    --teal2: #00b89a;
+    --gold: #e8c97a;
+    --white: #f0ede8;
+    --muted: #7a8694;
+    --card: #111820;
+    --border: rgba(0,229,195,0.12);
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-ui: 'Syne', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: var(--font-ui);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ─── CUSTOM CURSOR ─── */
+  #cursor {
+    width: 12px; height: 12px;
+    background: var(--teal);
+    border-radius: 50%;
+    position: fixed; top:0; left:0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform .1s, width .2s, height .2s, background .2s;
+  }
+  #cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid rgba(0,229,195,0.4);
+    border-radius: 50%;
+    position: fixed; top:0; left:0;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: transform .18s ease, width .25s, height .25s;
+  }
+  body:hover #cursor { opacity:1; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 5vw;
+    background: rgba(8,12,16,0.75);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(0,229,195,0.07);
+    transition: background .3s;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.5rem; font-weight: 600;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: .02em;
+  }
+  .nav-logo span { color: var(--teal); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: .72rem; letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--teal);
+    color: var(--teal);
+    padding: .5rem 1.3rem;
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background .2s, color .2s;
+  }
+  .nav-cta:hover { background: var(--teal); color: var(--bg); }
+  .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; }
+  .hamburger span { display:block; width:22px; height:2px; background:var(--white); border-radius:2px; transition:.3s; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 0 5vw;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: .75rem; letter-spacing: .2em;
+    color: var(--teal); text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp .6s .3s forwards;
+  }
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    font-weight: 300; line-height: 1.02;
+    letter-spacing: -.01em;
+    opacity: 0; animation: fadeUp .7s .45s forwards;
+  }
+  .hero-name em { font-style: italic; color: var(--teal); }
+  .hero-tagline {
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 2vw, 1.35rem);
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.7;
+    margin: 1.5rem 0 2.5rem;
+    max-width: 480px;
+    opacity: 0; animation: fadeUp .7s .6s forwards;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; opacity:0; animation: fadeUp .7s .75s forwards; }
+  .btn-primary {
+    background: var(--teal);
+    color: var(--bg);
+    padding: .9rem 2.2rem;
+    font-family: var(--font-ui);
+    font-size: .82rem; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+    text-decoration: none; border-radius: 2px;
+    transition: background .2s, transform .2s;
+  }
+  .btn-primary:hover { background: var(--teal2); transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    padding: .9rem 2.2rem;
+    font-family: var(--font-ui);
+    font-size: .82rem; font-weight: 600;
+    letter-spacing: .08em; text-transform: uppercase;
+    text-decoration: none; border-radius: 2px;
+    border: 1px solid rgba(240,237,232,.2);
+    transition: border-color .2s, color .2s;
+  }
+  .btn-secondary:hover { border-color: var(--white); }
+
+  .hero-right {
+    position: relative;
+    opacity: 0; animation: fadeIn .9s .6s forwards;
+  }
+  .hero-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-card::before {
+    content:'';
+    position: absolute; top:-60px; right:-60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(0,229,195,.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .stat-item { }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.8rem; font-weight: 600;
+    color: var(--teal); line-height:1;
+  }
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: .68rem; letter-spacing: .12em;
+    color: var(--muted); text-transform: uppercase;
+    margin-top: .3rem;
+  }
+  .hero-location {
+    display: flex; align-items: center; gap: .5rem;
+    font-family: var(--font-mono);
+    font-size: .73rem; color: var(--muted);
+    margin-top: 2rem; padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .hero-location svg { color: var(--teal); flex-shrink:0; }
+
+  /* bg decorations */
+  .hero-bg-line {
+    position: absolute;
+    width: 1px; height: 60%;
+    background: linear-gradient(to bottom, transparent, rgba(0,229,195,.15), transparent);
+    top: 20%;
+  }
+  .hero-bg-line:nth-child(1) { left: 20%; }
+  .hero-bg-line:nth-child(2) { left: 50%; }
+  .hero-bg-line:nth-child(3) { left: 80%; }
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: .5rem;
+    font-family: var(--font-mono); font-size: .65rem; letter-spacing: .15em;
+    color: var(--muted); text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  .scroll-hint svg { color: var(--teal); }
+
+  /* ─── SECTION COMMONS ─── */
+  section { padding: 7rem 5vw; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: .8rem;
+    display: flex; align-items: center; gap: .8rem;
+  }
+  .section-label::after {
+    content:''; flex:1; max-width: 60px; height:1px; background: var(--teal); opacity:.4;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    font-weight: 300; line-height: 1.1;
+    margin-bottom: 3.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--teal); }
+
+  /* ─── ABOUT ─── */
+  #about { background: var(--bg2); }
+  .about-grid {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 5rem; align-items: start;
+  }
+  .about-text p {
+    font-size: 1.05rem; line-height: 1.85;
+    color: rgba(240,237,232,.75);
+    margin-bottom: 1.3rem;
+  }
+  .about-text p strong { color: var(--white); font-weight: 600; }
+  .about-tags { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2rem; }
+  .tag {
+    font-family: var(--font-mono); font-size: .68rem; letter-spacing: .1em;
+    text-transform: uppercase; padding: .4rem .9rem;
+    border: 1px solid var(--border); border-radius: 20px;
+    color: var(--teal); background: rgba(0,229,195,.04);
+  }
+  .about-highlights { display: flex; flex-direction: column; gap: 1.2rem; }
+  .highlight-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.5rem;
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    transition: border-color .25s, transform .25s;
+  }
+  .highlight-card:hover { border-color: rgba(0,229,195,.3); transform: translateX(4px); }
+  .highlight-icon {
+    width: 40px; height: 40px;
+    background: rgba(0,229,195,.08);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; color: var(--teal); font-size: 1.1rem;
+  }
+  .highlight-title { font-size: .9rem; font-weight: 600; margin-bottom: .3rem; }
+  .highlight-desc { font-size: .82rem; color: var(--muted); line-height: 1.55; }
+
+  /* ─── SKILLS ─── */
+  #skills { background: var(--bg); }
+  .skills-wrapper { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .skill-group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 1.8rem;
+    transition: border-color .25s;
+  }
+  .skill-group:hover { border-color: rgba(0,229,195,.3); }
+  .skill-group-title {
+    font-family: var(--font-mono);
+    font-size: .68rem; letter-spacing: .15em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 1.4rem;
+    padding-bottom: .8rem; border-bottom: 1px solid var(--border);
+  }
+  .skill-item { margin-bottom: 1.1rem; }
+  .skill-name-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: .45rem; }
+  .skill-name { font-size: .85rem; color: var(--white); }
+  .skill-pct { font-family: var(--font-mono); font-size: .7rem; color: var(--teal); }
+  .skill-bar { height: 3px; background: rgba(255,255,255,.06); border-radius: 2px; overflow: hidden; }
+  .skill-fill {
+    height: 100%; background: linear-gradient(90deg, var(--teal), var(--teal2));
+    border-radius: 2px; width: 0;
+    transition: width 1.2s cubic-bezier(.4,0,.2,1);
+  }
+
+  /* ─── EXPERIENCE ─── */
+  #experience { background: var(--bg2); }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content:''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px; background: linear-gradient(to bottom, var(--teal), transparent);
+  }
+  .timeline-item {
+    position: relative; margin-bottom: 3.5rem;
+    opacity: 0; transform: translateX(-20px);
+    transition: opacity .6s, transform .6s;
+  }
+  .timeline-item.visible { opacity:1; transform: translateX(0); }
+  .timeline-dot {
+    position: absolute; left: -2.45rem; top: .3rem;
+    width: 10px; height: 10px;
+    background: var(--teal); border-radius: 50%;
+    box-shadow: 0 0 12px rgba(0,229,195,.5);
+  }
+  .exp-header { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: baseline; margin-bottom: .6rem; }
+  .exp-company { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; color: var(--white); }
+  .exp-role { font-size: .82rem; color: var(--teal); font-family: var(--font-mono); letter-spacing: .05em; }
+  .exp-date {
+    font-family: var(--font-mono); font-size: .7rem; letter-spacing: .1em;
+    color: var(--muted); text-transform: uppercase; margin-left: auto;
+  }
+  .exp-type {
+    font-family: var(--font-mono); font-size: .65rem;
+    border: 1px solid var(--border); border-radius: 20px;
+    padding: .25rem .7rem; color: var(--muted);
+  }
+  .exp-bullets { margin-top: 1rem; padding-left: 1rem; list-style: none; }
+  .exp-bullets li {
+    position: relative; font-size: .88rem; line-height: 1.7;
+    color: rgba(240,237,232,.7); margin-bottom: .6rem; padding-left: 1rem;
+  }
+  .exp-bullets li::before {
+    content:'→'; position: absolute; left:0; color: var(--teal); font-size: .75rem;
+  }
+
+  /* ─── PROJECTS ─── */
+  #projects { background: var(--bg); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 2rem;
+    display: flex; flex-direction: column;
+    transition: border-color .25s, transform .3s;
+    position: relative; overflow: hidden;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity .5s, transform .5s, border-color .25s;
+  }
+  .project-card.visible { opacity: 1; transform: translateY(0); }
+  .project-card:hover { border-color: rgba(0,229,195,.35); transform: translateY(-4px); }
+  .project-card::after {
+    content:''; position: absolute;
+    top:-80px; right:-80px;
+    width:180px; height:180px;
+    background: radial-gradient(circle, rgba(0,229,195,.06) 0%, transparent 70%);
+    border-radius: 50%;
+    transition: opacity .3s;
+  }
+  .project-card:hover::after { opacity:1.5; }
+  .project-tag {
+    font-family: var(--font-mono); font-size: .65rem;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: .8rem;
+  }
+  .project-title {
+    font-family: var(--font-display);
+    font-size: 1.4rem; font-weight: 600;
+    color: var(--white); margin-bottom: .8rem; line-height: 1.25;
+  }
+  .project-desc { font-size: .85rem; color: var(--muted); line-height: 1.7; flex:1; }
+  .project-footer {
+    margin-top: 1.5rem; padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .project-date { font-family: var(--font-mono); font-size: .68rem; color: var(--muted); }
+  .project-link {
+    font-family: var(--font-mono); font-size: .68rem;
+    letter-spacing: .08em; text-transform: uppercase;
+    color: var(--teal); text-decoration: none;
+    display: flex; align-items: center; gap: .4rem;
+    transition: gap .2s;
+  }
+  .project-link:hover { gap: .7rem; }
+
+  /* ─── EDUCATION ─── */
+  #education { background: var(--bg2); }
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 2rem;
+    transition: border-color .25s;
+    opacity:0; transform: translateY(18px);
+    transition: opacity .5s, transform .5s, border-color .25s;
+  }
+  .edu-card.visible { opacity:1; transform:translateY(0); }
+  .edu-card:hover { border-color: rgba(0,229,195,.3); }
+  .edu-year {
+    font-family: var(--font-mono); font-size: .68rem; letter-spacing: .15em;
+    text-transform: uppercase; color: var(--teal); margin-bottom: .7rem;
+  }
+  .edu-degree {
+    font-family: var(--font-display); font-size: 1.3rem; font-weight: 600;
+    color: var(--white); line-height: 1.25; margin-bottom: .4rem;
+  }
+  .edu-institute { font-size: .85rem; color: var(--muted); margin-bottom: 1rem; }
+  .edu-score {
+    font-family: var(--font-display);
+    font-size: 2.2rem; font-weight: 600; color: var(--teal);
+  }
+  .edu-score-label {
+    font-family: var(--font-mono); font-size: .65rem; color: var(--muted); letter-spacing: .1em;
+  }
+
+  /* ─── ACHIEVEMENTS ─── */
+  #achievements { background: var(--bg); }
+  .ach-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+  .ach-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.3rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--card);
+    transition: border-color .25s, transform .25s;
+    opacity:0; transform:translateY(14px);
+    transition: opacity .45s, transform .45s, border-color .25s;
+  }
+  .ach-item.visible { opacity:1; transform:translateY(0); }
+  .ach-item:hover { border-color: rgba(0,229,195,.3); transform: translateY(-2px); }
+  .ach-bullet {
+    width: 8px; height: 8px; flex-shrink:0;
+    background: var(--teal); border-radius: 50%; margin-top: .35rem;
+  }
+  .ach-text { font-size: .88rem; line-height: 1.6; color: rgba(240,237,232,.8); }
+  .ach-text strong { color: var(--white); }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--bg2); }
+  .contact-wrapper {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 5rem; align-items: start;
+  }
+  .contact-intro {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+    font-weight: 300; line-height: 1.7;
+    color: rgba(240,237,232,.8); margin-bottom: 2.5rem;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    text-decoration: none; padding: 1.1rem 1.4rem;
+    border: 1px solid var(--border); border-radius: 6px;
+    background: var(--card);
+    transition: border-color .25s, transform .25s;
+    color: var(--white);
+  }
+  .contact-link:hover { border-color: rgba(0,229,195,.4); transform: translateX(4px); }
+  .contact-link-icon {
+    width: 38px; height: 38px;
+    background: rgba(0,229,195,.08); border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--teal); flex-shrink:0;
+  }
+  .contact-link-label {
+    font-family: var(--font-mono); font-size: .65rem; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .contact-link-value { font-size: .88rem; color: var(--white); }
+  .contact-form-note {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 2rem;
+  }
+  .contact-form-note h3 {
+    font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; margin-bottom: .8rem;
+  }
+  .contact-form-note p {
+    font-size: .88rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 2rem 5vw;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-copy {
+    font-family: var(--font-mono); font-size: .68rem;
+    letter-spacing: .08em; color: var(--muted);
+  }
+  .footer-social { display: flex; gap: 1rem; }
+  .footer-social a {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border); border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); text-decoration: none;
+    transition: border-color .2s, color .2s;
+  }
+  .footer-social a:hover { border-color: var(--teal); color: var(--teal); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(24px); }
+    to { opacity:1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity:0; } to { opacity:1; }
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ─── REVEAL ─── */
+  .reveal { opacity:0; transform: translateY(22px); transition: opacity .6s, transform .6s; }
+  .reveal.visible { opacity:1; transform: translateY(0); }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 768px) {
+    .hero-grid, .about-grid, .contact-wrapper { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-right { display: none; }
+    nav .nav-links { display: none; }
+    nav .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .mobile-menu {
+      display: none; flex-direction: column; gap: 1.5rem;
+      position: fixed; top: 0; left: 0; right:0; bottom:0;
+      background: var(--bg2); z-index:99;
+      justify-content: center; align-items: center;
+    }
+    .mobile-menu.open { display:flex; }
+    .mobile-menu a {
+      font-family: var(--font-display); font-size: 2rem; font-weight: 300;
+      color: var(--white); text-decoration: none;
+      transition: color .2s;
+    }
+    .mobile-menu a:hover { color: var(--teal); }
+    .projects-grid { grid-template-columns: 1fr; }
+    section { padding: 5rem 5vw; }
+    .timeline { padding-left: 1.2rem; }
+    .timeline-dot { left: -1.6rem; }
+    .exp-date { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Nav -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">H<span>.</span>K</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:harshitakumawat663@gmail.com" class="nav-cta">Let's Talk</a>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#skills" onclick="closeMobile()">Skills</a>
+  <a href="#experience" onclick="closeMobile()">Experience</a>
+  <a href="#projects" onclick="closeMobile()">Projects</a>
+  <a href="#achievements" onclick="closeMobile()">Achievements</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-bg-line"></div>
+  <div class="hero-bg-line"></div>
+  <div class="hero-bg-line"></div>
+
+  <div class="hero-grid">
+    <div>
+      <p class="hero-eyebrow">// Analyst · Strategist · Builder</p>
+      <h1 class="hero-name">Harshita<br><em>Kumawat</em></h1>
+      <p class="hero-tagline">
+        Turning complex data into clear decisions — bridging analytical depth 
+        with product thinking to build things that actually matter.
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">View My Work</a>
+        <a href="#contact" class="btn-secondary">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="stat-grid">
+          <div class="stat-item">
+            <div class="stat-num" data-count="2">0</div>
+            <div class="stat-label">Internships</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-count="98">0</div>
+            <div class="stat-label">Percentile — Young Turks</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-count="5">0</div>
+            <div class="stat-label">+ National Awards</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-count="100">0</div>
+            <div class="stat-label">% Board Score</div>
+          </div>
+        </div>
+        <div class="hero-location">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+          Jaipur, Rajasthan &nbsp;|&nbsp; IIT Guwahati
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    Scroll
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">01 &nbsp; About Me</p>
+      <h2 class="section-title">Analyst by training,<br><em>builder by instinct</em></h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          I'm <strong>Harshita Kumawat</strong>, a B.Tech student in Biosciences and Bioengineering at 
+          <strong>IIT Guwahati</strong>, with a deep passion for data-driven strategy, product thinking, 
+          and full-stack development. I love sitting at the intersection of analysis and execution.
+        </p>
+        <p>
+          My journey spans building <strong>MERN-stack platforms</strong>, crafting <strong>Power BI dashboards</strong>, 
+          and designing strategic roadmaps — from carbon-footprint optimisation models to 
+          India's sports ecosystem plans worth ₹38,750 Cr. I believe the best work happens 
+          when rigorous data meets genuine curiosity.
+        </p>
+        <p>
+          Outside of academics, I've served as <strong>Sports Secretary</strong> managing a ₹4L budget 
+          for 500+ boarders, led the Alcheringa cultural fest for 100k+ attendees, and 
+          consistently placed in the top percentile of national competitions.
+        </p>
+        <div class="about-tags">
+          <span class="tag">Data Analytics</span>
+          <span class="tag">Product Strategy</span>
+          <span class="tag">Full Stack Dev</span>
+          <span class="tag">UX Research</span>
+          <span class="tag">Business Strategy</span>
+          <span class="tag">ML / AI</span>
+        </div>
+      </div>
+      <div class="about-highlights reveal">
+        <div class="highlight-card">
+          <div class="highlight-icon">📊</div>
+          <div>
+            <div class="highlight-title">Data-First Thinking</div>
+            <div class="highlight-desc">SQL, Power BI, and Python are my tools of choice for extracting actionable signals from messy data.</div>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon">🚀</div>
+          <div>
+            <div class="highlight-title">Product & Strategy</div>
+            <div class="highlight-desc">From persona creation to competitive analysis, I map user journeys that drive real business outcomes.</div>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon">⚙️</div>
+          <div>
+            <div class="highlight-title">Full-Stack Engineering</div>
+            <div class="highlight-desc">Built scalable platforms using the MERN stack, WebRTC, and Socket.IO supporting 500+ concurrent users.</div>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon">🏆</div>
+          <div>
+            <div class="highlight-title">Nationally Recognised</div>
+            <div class="highlight-desc">Reliance Foundation & Tata Pankh Scholar. Top 0.5% in Flipkart GRID 7.0 among 400,000+ teams.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">02 &nbsp; Skills</p>
+      <h2 class="section-title">Tools of the<br><em>craft</em></h2>
+    </div>
+    <div class="skills-wrapper reveal">
+      <div class="skill-group">
+        <div class="skill-group-title">Data & Analytics</div>
+        <div class="skill-item"><div class="skill-name-row"><span class="skill-name">SQL</span><span class="skill-pct">92%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="92"></div></div></div>
+        <div class="skill-item"><div class="skill-name-row"><span class="skill-name">Power BI</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="88"></div></div></div>
+        <div class="skill-item"><div class="skill-name-row"><span class="skill-name">MS Excel</span><span class="skill-pct">90%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="90"></div></div></div>
+        <div class="skill-item"><div class="skill-name-row"><span class="skill-name">Tableau</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="80"></div></div></div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Programming</div>
+        <div class="skill-item"><div class="skill-name-row"><span class="skill-name">Python</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="88"></div></div></div>
+        <div class="skill-item"><div class="skill-name-row"><span class="skill-name">JavaScript / Node.js</span><span class="skill-pct">82%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="82"></div></div></div>
+        <div class="skill-item"><div class="skill-name-row"><span class="skill-name">C / C++</span><span class="skill-pct">78%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="78"></div></div></div>
+        <div class="skill-item"><div class="skill-name-row"><span class="skill-name">MATLAB</span><span class="skill-pct">72%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="72"></div></div></div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Web & Frameworks</div>
+        <div class="skill-item"><div class="skill-name-row"><span class="skill-name">React / MERN Stack</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="85"></div></div></div>
+        <div class="skill-item"><div class="skill-name-row"><span class="skill-name">HTML / CSS</span><span class="skill-pct">90%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="90"></div></div></div>
+        <div class="skill-item"><div class="skill-name-row"><span class="skill-name">NumPy / Pandas</span><span class="skill-pct">84%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="84"></div></div></div>
+        <div class="skill-item"><div class="skill-name-row"><span class="skill-name">Socket.IO / WebRTC</span><span class="skill-pct">76%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="76"></div></div></div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Product & Design</div>
+        <div class="skill-item"><div class="skill-name-row"><span class="skill-name">Market Research</span><span class="skill-pct">90%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="90"></div></div></div>
+        <div class="skill-item"><div class="skill-name-row"><span class="skill-name">Figma / FigJam</span><span class="skill-pct">82%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="82"></div></div></div>
+        <div class="skill-item"><div class="skill-name-row"><span class="skill-name">UX Research</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="80"></div></div></div>
+        <div class="skill-item"><div class="skill-name-row"><span class="skill-name">Business Strategy</span><span class="skill-pct">87%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="87"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">03 &nbsp; Experience</p>
+      <h2 class="section-title">Where I've<br><em>made impact</em></h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="exp-header">
+          <span class="exp-company">Zidio Development</span>
+          <span class="exp-role">Full Stack Developer Intern</span>
+          <span class="exp-type">Remote</span>
+          <span class="exp-date">June 2025 – July 2025</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Built a full-stack MERN platform to process Excel files and generate dashboards, <strong>reducing manual analysis time by 70%</strong>.</li>
+          <li>Implemented secure role-based authentication and admin controls, enabling access for <strong>100+ users</strong> and improving security.</li>
+          <li>Integrated an AI-powered chat assistant and optimised dashboards, cutting user support requests by <strong>40%</strong>.</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="exp-header">
+          <span class="exp-company">Wayspire</span>
+          <span class="exp-role">Full Stack Developer Intern</span>
+          <span class="exp-type">Remote</span>
+          <span class="exp-date">March 2024 – May 2024</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Engineered a video conferencing app using Node.js, Express, Socket.IO, and UUID — supporting <strong>50+ concurrent participants</strong> with low latency.</li>
+          <li>Leveraged WebRTC for video streaming with audio controls and real-time chat, increasing user engagement by <strong>35%</strong>.</li>
+          <li>Developed a chat server with Socket.IO supporting <strong>500+ users under 200ms latency</strong>, improving retention by 40%.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">04 &nbsp; Projects</p>
+      <h2 class="section-title">Work that<br><em>speaks</em></h2>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-tag">Data Analytics · Oct 2025</div>
+        <h3 class="project-title">Customer Shopping Behavior Analysis</h3>
+        <p class="project-desc">Analysed 3,900+ customer transactions using Python and SQL to uncover purchasing patterns, segments, and trends. Built a Power BI dashboard visualising key KPIs and delivered strategic recommendations to improve business outcomes.</p>
+        <div class="project-footer">
+          <span class="project-date">Python · SQL · Power BI</span>
+          <a href="https://github.com/harshita-kumawat" target="_blank" class="project-link">GitHub →</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-tag">Business Strategy · Jul 2025</div>
+        <h3 class="project-title">Coffee Store Expansion Strategy</h3>
+        <p class="project-desc">Analysed coffee sales data across 10+ cities to identify high-demand markets. Evaluated 4+ factors — sales, population, rent, customer base — to pinpoint top 3 expansion-ready cities for scalable, cost-optimised growth.</p>
+        <div class="project-footer">
+          <span class="project-date">Excel · SQL · Analytics</span>
+          <a href="https://github.com/harshita-kumawat" target="_blank" class="project-link">GitHub →</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-tag">Sustainability · Mar 2025</div>
+        <h3 class="project-title">Carbon Footprint in E-Commerce Supply Chains</h3>
+        <p class="project-desc">Designed a sustainability plan delivering 70% less packaging use and 30% lower last-mile emissions. Built an optimisation model balancing carbon limits with operational costs, reducing emissions by 25% in simulations.</p>
+        <div class="project-footer">
+          <span class="project-date">Optimisation · Strategy</span>
+          <a href="https://bit.ly/4nRvDdC" target="_blank" class="project-link">View →</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-tag">ML / Fintech · Mar 2025</div>
+        <h3 class="project-title">Alternative Data–Based Rural Credit Scoring</h3>
+        <p class="project-desc">Developed a scalable multi-agent ML credit scoring system using 100K+ data points from 3,000+ pin codes. Integrated KYC, agri-market, and psychometric data achieving 84.5% accuracy, enabling 40% faster loan approvals for farmers.</p>
+        <div class="project-footer">
+          <span class="project-date">Python · ML · Mobile-first</span>
+          <a href="https://bit.ly/4nFsD3I" target="_blank" class="project-link">View →</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-tag">Policy & Strategy · Oct 2024</div>
+        <h3 class="project-title">Transforming India's Sports Ecosystem</h3>
+        <p class="project-desc">Designed a 5-year ₹38,750 Cr ($4.63B) roadmap targeting 100 Olympic medals by 2036. Proposed AI-enabled governance reforms and a tiered national league system increasing participation by 30% and facility utilisation by 50%.</p>
+        <div class="project-footer">
+          <span class="project-date">Policy · Strategy · AI</span>
+          <a href="https://bit.ly/3Khrdhw" target="_blank" class="project-link">View →</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-tag">Full Stack · 2024</div>
+        <h3 class="project-title">Real-Time Video Conferencing App</h3>
+        <p class="project-desc">Engineered a video conferencing app using Node.js, Express, Socket.IO, and WebRTC. Supports 50+ concurrent participants with audio controls, real-time chat, secure auth, and scalable multi-device architecture.</p>
+        <div class="project-footer">
+          <span class="project-date">Node.js · Socket.IO · WebRTC</span>
+          <a href="https://github.com/harshita-kumawat" target="_blank" class="project-link">GitHub →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Education -->
+<section id="education">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">05 &nbsp; Education</p>
+      <h2 class="section-title">Academic<br><em>foundation</em></h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-year">2022 – Present</div>
+        <div class="edu-degree">B.Tech — Biosciences &amp; Bioengineering</div>
+        <div class="edu-institute">Indian Institute of Technology, Guwahati</div>
+        <div class="edu-score">7.41</div>
+        <div class="edu-score-label">CGPA (Current)</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2021</div>
+        <div class="edu-degree">Senior Secondary</div>
+        <div class="edu-institute">RBSE Board, Rajasthan</div>
+        <div class="edu-score">100%</div>
+        <div class="edu-score-label">State Topper — Indira Priyadarshini Award</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2019</div>
+        <div class="edu-degree">Secondary</div>
+        <div class="edu-institute">RBSE Board, Rajasthan</div>
+        <div class="edu-score">92.83%</div>
+        <div class="edu-score-label">Percentage</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Achievements -->
+<section id="achievements">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">06 &nbsp; Achievements</p>
+      <h2 class="section-title">Milestones &amp;<br><em>recognition</em></h2>
+    </div>
+    <div class="ach-grid">
+      <div class="ach-item"><div class="ach-bullet"></div><p class="ach-text"><strong>Naukri Campus Young Turks 2025</strong> — Secured <strong>98.24 percentile</strong> in India's largest data and skill-based national competition.</p></div>
+      <div class="ach-item"><div class="ach-bullet"></div><p class="ach-text"><strong>Flipkart GRID 7.0</strong> — National Semi-Finalist, ranking in the <strong>Top 0.5%</strong> among 400,000+ teams nationwide.</p></div>
+      <div class="ach-item"><div class="ach-bullet"></div><p class="ach-text"><strong>Creative Shock'23</strong> — Attained <strong>Global Rank 40</strong> in an international case study competition on business solutions.</p></div>
+      <div class="ach-item"><div class="ach-bullet"></div><p class="ach-text"><strong>Reliance Foundation Scholar</strong> — Selected among the <strong>Top 5,000 students</strong> from premier universities across India.</p></div>
+      <div class="ach-item"><div class="ach-bullet"></div><p class="ach-text"><strong>Tata Capital Pankh Scholar</strong> — Selected among the <strong>Top 5,000 undergraduate students</strong> in India for academic excellence.</p></div>
+      <div class="ach-item"><div class="ach-bullet"></div><p class="ach-text"><strong>Adobe GenSolve</strong> — Ranked in the <strong>Top 5%</strong> and advanced to Round 2 for analytical and problem-solving skills.</p></div>
+      <div class="ach-item"><div class="ach-bullet"></div><p class="ach-text"><strong>Krack The Case 2023</strong> — First Casebook Contributor, co-published by the <strong>Consulting and Analytics Club, IIT Guwahati</strong>.</p></div>
+      <div class="ach-item"><div class="ach-bullet"></div><p class="ach-text"><strong>State Topper</strong> — Awarded the prestigious <strong>Indira Priyadarshini Award</strong> for scoring 100% in the 12th Board Examination.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">07 &nbsp; Contact</p>
+      <h2 class="section-title">Let's build<br><em>something great</em></h2>
+    </div>
+    <div class="contact-wrapper">
+      <div class="reveal">
+        <p class="contact-intro">
+          Whether it's a data project, a product strategy discussion, 
+          or just an interesting problem to solve — I'm always open to a conversation.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:harshitakumawat663@gmail.com" class="contact-link">
+            <div class="contact-link-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
+            <div>
+              <div class="contact-link-label">Email</div>
+              <div class="contact-link-value">harshitakumawat663@gmail.com</div>
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/in/harshita-596485253/" target="_blank" class="contact-link">
+            <div class="contact-link-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            <div>
+              <div class="contact-link-label">LinkedIn</div>
+              <div class="contact-link-value">linkedin.com/in/harshita-596485253</div>
+            </div>
+          </a>
+          <a href="https://github.com/harshita-kumawat" target="_blank" class="contact-link">
+            <div class="contact-link-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            </div>
+            <div>
+              <div class="contact-link-label">GitHub</div>
+              <div class="contact-link-value">github.com/harshita-kumawat</div>
+            </div>
+          </a>
+          <a href="tel:+918875095295" class="contact-link">
+            <div class="contact-link-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6.06 6.06l1.79-1.34a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="contact-link-label">Phone</div>
+              <div class="contact-link-value">+91-8875095295</div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="contact-form-note reveal">
+        <h3>Open to opportunities</h3>
+        <p>I'm actively looking for internships, full-time analyst roles, and collaborative projects in data analytics, product management, or full-stack development.</p>
+        <p>Currently based in Jaipur, Rajasthan — available for remote and on-site opportunities across India.</p>
+        <a href="mailto:harshitakumawat663@gmail.com" class="btn-primary" style="display:inline-block; margin-top:.5rem;">Say Hello →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p class="footer-copy">© 2025 Harshita Kumawat · Designed with precision</p>
+  <div class="footer-social">
+    <a href="https://www.linkedin.com/in/harshita-596485253/" target="_blank" title="LinkedIn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+    </a>
+    <a href="https://github.com/harshita-kumawat" target="_blank" title="GitHub">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+    </a>
+    <a href="mailto:harshitakumawat663@gmail.com" title="Email">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+    </a>
+  </div>
+</footer>
+
+<script>
+  // ─── CURSOR ───
+  const cur = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx=0, my=0, rx=0, ry=0;
+  document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cur.style.left=mx+'px'; cur.style.top=my+'px'; });
+  (function animRing(){
+    rx += (mx-rx)*.12; ry += (my-ry)*.12;
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+    requestAnimationFrame(animRing);
+  })();
+  document.querySelectorAll('a,button,.project-card,.highlight-card').forEach(el => {
+    el.addEventListener('mouseenter', ()=>{ cur.style.width='20px'; cur.style.height='20px'; cur.style.background='rgba(0,229,195,.4)'; ring.style.width='52px'; ring.style.height='52px'; });
+    el.addEventListener('mouseleave', ()=>{ cur.style.width='12px'; cur.style.height='12px'; cur.style.background='var(--teal)'; ring.style.width='36px'; ring.style.height='36px'; });
+  });
+
+  // ─── HAMBURGER ───
+  document.getElementById('hamburger').onclick = () => document.getElementById('mobileMenu').classList.toggle('open');
+  function closeMobile(){ document.getElementById('mobileMenu').classList.remove('open'); }
+
+  // ─── SCROLL REVEAL ───
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal, .timeline-item, .project-card, .edu-card, .ach-item').forEach(el => observer.observe(el));
+
+  // ─── SKILL BARS ───
+  const barObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.querySelectorAll('.skill-fill').forEach(bar => {
+          bar.style.width = bar.dataset.pct + '%';
+        });
+        barObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.skill-group').forEach(g => barObs.observe(g));
+
+  // ─── COUNTER ───
+  const countObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.querySelectorAll('[data-count]').forEach(el => {
+          const target = +el.dataset.count;
+          let cur = 0;
+          const step = target / 40;
+          const timer = setInterval(()=>{
+            cur = Math.min(cur + step, target);
+            el.textContent = Math.round(cur);
+            if(cur >= target) clearInterval(timer);
+          }, 30);
+        });
+        countObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.hero-card').forEach(c => countObs.observe(c));
+
+  // ─── NAVBAR SCROLL ───
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').style.background = window.scrollY > 50 ? 'rgba(8,12,16,0.95)' : 'rgba(8,12,16,0.75)';
+  });
+
+  // ─── STAGGER PROJECT CARDS ───
+  document.querySelectorAll('.project-card').forEach((card, i) => {
+    card.style.transitionDelay = (i * 0.1) + 's';
+  });
+  document.querySelectorAll('.ach-item').forEach((item, i) => {
+    item.style.transitionDelay = (i * 0.07) + 's';
+  });
+</script>
+</body>
+</html>
